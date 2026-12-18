@@ -7,9 +7,10 @@ const profil = {
 
   // Bilder in assets/ hochladen. Das erste Bild startet die Galerie.
   // Optionaler Fokus fürs Handy: horizontal, dann vertikal. Standard ist die Mitte.
+  // Optional: „anheben“ schiebt das Motiv nach oben (in Prozent der Bildhöhe).
   fotos: [
     { datei: "gym.jpg", fokus: "55% 28%" },
-    { datei: "museum.jpg", fokus: "35% 36%" },
+    { datei: "museum.jpg", fokus: "35% 36%", anheben: 7 },
     { datei: "sieg.jpg", fokus: "56% 37%" },
     // { datei: "lauf.webp" },
   ],

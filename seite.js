@@ -40,10 +40,12 @@ social.parentElement.hidden = !social.childElementCount;
 
 // Die Liste bestimmt Startbild und Reihenfolge. Fehlerhafte Dateien überspringen.
 const gallery = select(".gallery");
-const slides = profil.fotos.map(({datei, fokus = "50% 50%"}) => {
+const slides = profil.fotos.map(({datei, fokus = "50% 50%", anheben = 0}) => {
   const frame = document.createElement("div");
   frame.className = "frame";
   frame.style.setProperty("--focus", fokus);
+  // Die Unterkante bleibt am Bildschirmrand, damit unten keine Lücke entsteht.
+  if (anheben > 0) frame.style.top = -anheben + "%";
   gallery.append(frame);
   return { frame, datei, ready: false };
 });
