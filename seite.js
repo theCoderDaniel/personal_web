@@ -85,11 +85,12 @@ async function loadGallery() {
       slide.frame.style.opacity = "1";
       advance();
       requestAnimationFrame(() => slide.frame.style.removeProperty("opacity"));
-      cinemaButton.hidden = false;
+      syncCinema();
       play();
     }
   }
 }
+const mobileCinema = matchMedia("(hover: none) and (pointer: coarse) and (max-width: 1024px)");
 const cinemaButton = select(".cinema-toggle");
 const main = select("main");
 const inCinema = () => document.body.classList.contains("cinema");
@@ -108,7 +109,14 @@ function setCinema(on) {
   cinemaButton.title = on ? "Zurück zum Profil (Esc)" : "Cinematic Mode";
   showButton();
 }
-cinemaButton.addEventListener("click", () => setCinema(!inCinema()));
+function syncCinema() {
+  cinemaButton.hidden = !mobileCinema.matches || current < 0;
+  if (cinemaButton.hidden && inCinema()) setCinema(false);
+}
+mobileCinema.addEventListener("change", syncCinema);
+cinemaButton.addEventListener("click", () => {
+  if (mobileCinema.matches) setCinema(!inCinema());
+});
 document.addEventListener("pointermove", () => {
   if (inCinema()) showButton();
 }, { passive: true });
