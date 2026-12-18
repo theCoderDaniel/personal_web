@@ -53,9 +53,9 @@ const wechselIntervall = 6500; // Zeit zwischen zwei Bildwechseln in Millisekund
 let current = -1;
 let timer;
 
-function advance(direction = 1) {
+function advance() {
   for (let step = 1; step <= slides.length; step++) {
-    const next = (current + direction * step + slides.length) % slides.length;
+    const next = (current + step) % slides.length;
     if (!slides[next].ready || current === next) continue;
     if (current >= 0) slides[current].frame.classList.remove("active");
     slides[next].frame.classList.add("active");
@@ -85,72 +85,10 @@ async function loadGallery() {
       slide.frame.style.opacity = "1";
       advance();
       requestAnimationFrame(() => slide.frame.style.removeProperty("opacity"));
-      syncCinema();
       play();
     }
   }
 }
-const mobileCinema = matchMedia("(hover: none) and (pointer: coarse) and (max-width: 1024px)");
-const cinemaButton = select(".cinema-toggle");
-const main = select("main");
-const inCinema = () => document.body.classList.contains("cinema");
-let hideButton;
-function showButton() {
-  clearTimeout(hideButton);
-  cinemaButton.classList.remove("quiet");
-  if (inCinema()) {
-    hideButton = setTimeout(() => cinemaButton.classList.add("quiet"), 2200);
-  }
-}
-function setCinema(on) {
-  document.body.classList.toggle("cinema", on);
-  main.inert = on;
-  cinemaButton.setAttribute("aria-pressed", String(on));
-  cinemaButton.title = on ? "Zurück zum Profil (Esc)" : "Cinematic Mode";
-  showButton();
-}
-function syncCinema() {
-  cinemaButton.hidden = !mobileCinema.matches || current < 0;
-  if (cinemaButton.hidden && inCinema()) setCinema(false);
-}
-mobileCinema.addEventListener("change", syncCinema);
-cinemaButton.addEventListener("click", () => {
-  if (mobileCinema.matches) setCinema(!inCinema());
-});
-document.addEventListener("pointermove", () => {
-  if (inCinema()) showButton();
-}, { passive: true });
-function changePhoto(direction) {
-  advance(direction);
-  play();
-}
-document.addEventListener("keydown", event => {
-  if (!inCinema() || event.altKey || event.ctrlKey || event.metaKey) return;
-  if (event.key === "Escape") setCinema(false);
-  if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-    event.preventDefault();
-    if (!event.repeat) changePhoto(event.key === "ArrowRight" ? 1 : -1);
-  }
-});
-
-// Ein Tipp auf das Bild führt auch bei ausgeblendetem Schalter zurück.
-let gesture = null;
-document.addEventListener("pointerdown", event => {
-  gesture = null;
-  if (inCinema() && event.isPrimary && event.button === 0 && !cinemaButton.contains(event.target)) {
-    gesture = { id: event.pointerId, x: event.clientX, y: event.clientY };
-  }
-});
-document.addEventListener("pointercancel", () => { gesture = null; });
-document.addEventListener("pointerup", event => {
-  if (!inCinema() || !gesture || gesture.id !== event.pointerId) return;
-  const dx = event.clientX - gesture.x;
-  const dy = event.clientY - gesture.y;
-  gesture = null;
-  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) changePhoto(dx < 0 ? 1 : -1);
-  else if (Math.hypot(dx, dy) < 12) setCinema(false);
-});
-
 const card = select("article");
 const reflection = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
 card.addEventListener("pointermove", event => {
@@ -229,7 +167,6 @@ function showInfo() {
   const next = dialogs.find(d => "#" + d.id === location.hash);
   for (const modal of dialogs) if (modal.open && modal !== next) modal.close();
   if (next && !next.open) {
-    if (inCinema()) setCinema(false);
     next.showModal();
   }
 }
