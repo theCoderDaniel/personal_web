@@ -17,10 +17,22 @@ body {
   padding: max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right))
            max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));
 }
-.gallery { position: fixed; inset: 0; overflow: hidden; z-index: -1; background: #111 }
-.gallery::after {content:"";position:absolute;inset:0;background:linear-gradient(transparent 62%,rgba(0,0,0,.24));pointer-events:none}
-.frame { position: absolute; inset: 0; opacity: 0; background: center / auto 100% repeat; transition: opacity 3s ease, transform 10s linear }
-.frame.active { opacity: 1; transform: scale(1.30); transition: opacity 3s ease, transform 20s linear }
+.gallery { position: fixed; inset: 0; overflow: hidden; z-index: -1; --fade: 1.2s; background: #111 }
+.gallery::after {content:"";z-index:2;position:absolute;inset:0;background:linear-gradient(transparent 62%,rgba(0,0,0,.24));pointer-events:none}
+/* Erst zurücksetzen, wenn das neue Bild den Hintergrund ganz verdeckt. */
+.frame {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: center / auto 100% repeat;
+  transition: opacity 0s var(--fade), transform 0s var(--fade);
+}
+.frame.active {
+  z-index: 1;
+  opacity: 1;
+  transform: scale(1.065);
+  transition: opacity var(--fade) ease-in-out, transform 6.5s ease-out;
+}
 main { width: calc(100% / 3 - 20px); margin: auto 0 0 auto; min-width: 0 }
 article,dialog {
   background: var(--glass);

@@ -49,6 +49,7 @@ const slides = profil.fotos.map(({datei, fokus = "50% 50%", anheben = 0}) => {
   gallery.append(frame);
   return { frame, datei, ready: false };
 });
+const wechselIntervall = 6500; // Zeit zwischen zwei Bildwechseln in Millisekunden
 let current = -1;
 let timer;
 
@@ -65,7 +66,7 @@ function advance() {
 function play() {
   clearInterval(timer);
   if (!document.hidden && !reduced.matches && slides.length > 1) {
-    timer = setInterval(advance, 13000);
+    timer = setInterval(advance, wechselIntervall);
   }
 }
 async function loadGallery() {
