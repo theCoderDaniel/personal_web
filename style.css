@@ -149,3 +149,30 @@ dialog button { padding:0 4px 5px 10px }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
   article {background-color:#161618c9}
 }
+
+/* Kurzer Auftakt beim Seitenaufruf. Direktlinks bleiben sofort lesbar. */
+.signature-intro { display: none }
+@media (prefers-reduced-motion: no-preference) {
+  .signature-intro {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: radial-gradient(ellipse 66% 82% at 45% 45%, #ffb13e, #f38a10 24%, #9f3c0e 52%, #36130e 76%, #0c0807);
+    animation: reveal-site .46s 1.08s ease-in-out forwards;
+  }
+  .signature-intro svg { width: min(57vw, 46vh, 344px); height: auto }
+  .signature-intro path {
+    stroke-dasharray: 1;
+    animation: write-ink .42s .02s cubic-bezier(.36,.03,.69,.97) both;
+  }
+  .signature-intro path + path { animation-delay: .42s; animation-duration: .53s }
+  .signature-intro image { animation: finish-ink .01s .95s forwards }
+  body:focus-within .signature-intro,
+  body:has(:target) .signature-intro { visibility: hidden; animation: none }
+}
+@keyframes write-ink { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+@keyframes finish-ink { to { mask: none } }
+@keyframes reveal-site { to { opacity: 0; visibility: hidden } }
