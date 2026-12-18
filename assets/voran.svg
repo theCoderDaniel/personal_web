@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 54">
+<title>VØRAN</title>
+<defs><linearGradient id="fire" x2=".95" y2=".95"><stop stop-color="#ffac12"/><stop offset=".55" stop-color="#e97409"/><stop offset="1" stop-color="#7c260f"/></linearGradient></defs>
+<path fill="url(#fire)" d="M1 6h13l12 24L38 6h14L26 52zm20 0h11l-6 12z"/>
+<g fill="none" stroke="#fff" stroke-width="5.6" stroke-linejoin="miter">
+<path d="M67 12l14 29 14-29M107 43l25-33"/>
+<circle cx="119.5" cy="26.5" r="13.8"/>
+<path d="M144 42V13h15c11 0 11 15 0 15h-15m13 0 11 14M177 42l14-29h2l14 29m9 0V13h2l22 27h2V11"/>
+</g></svg>

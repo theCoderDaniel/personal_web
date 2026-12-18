@@ -1,0 +1,125 @@
+@font-face {
+  font-family: Fellix;
+  src: url("assets/Fellix-SemiBold.ttf") format("truetype");
+  font-weight: 400 600;
+  font-display: swap;
+}
+* { box-sizing: border-box }
+:root { color-scheme: dark; --gap: 12px; --glass: rgba(22,22,24,.35); --fire: #ff9a19 }
+body {
+  margin: 0;
+  background: black;
+  color: #fff;
+  font: 400 1rem/1.5 Fellix, Arial, sans-serif;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  padding: max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right))
+           max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));
+}
+.gallery { position: fixed; inset: 0; overflow: hidden; z-index: -1; background: center / contain repeat url("assets/gym.jpg") }
+.gallery.ready { background-image: none }
+.gallery::after {content:"";position:absolute;inset:0;background:linear-gradient(transparent 62%,rgba(0,0,0,.24));pointer-events:none}
+.frame { position: absolute; inset: 0; opacity: 0; background: center / auto 100% repeat; transition: opacity 3s ease, transform 10s linear }
+.frame.active { opacity: 1; transform: scale(1.30); transition: opacity 3s ease, transform 20s linear }
+main { width: calc(100% / 3 - 20px); margin: auto 0 0 auto; min-width: 0 }
+article,dialog {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.25), 0 10px 28px rgba(0,0,0,.2);
+}
+article { position:relative; padding: 20px 0 20px 20px; display: grid; grid-template-columns: minmax(0,1fr); gap: 20px; overflow: hidden }
+header,section { display: flex; align-items: center }
+header { padding-right: 20px; justify-content: space-between; align-items: flex-start }
+h1,h2 { margin: 0; letter-spacing: -.5px; line-height: 1 }
+h1 { font-size: 1.8rem; font-weight: 600 }
+h2 { font-size: 1rem; font-weight: 400; flex: 0 0 max(25%,4.95em) }
+a { color: inherit; text-underline-offset: 1px }
+a,button { -webkit-tap-highlight-color: transparent; transition: opacity .25s, background-color .3s }
+a:focus-visible, button:focus-visible, .sports:focus-visible { outline: 2px solid var(--fire); outline-offset: 2px }
+img { display: block; width: 100%; height: auto }
+.social img, .contact img { filter: invert(1); width: 1em; height: 1em }
+.contact {
+  font-size: .7rem;
+  font-weight: 600;
+  line-height: 1;
+  background: rgba(255,255,255,.18);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 3px;
+  text-decoration: none;
+  padding: 8px 13px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.brand { width: 6rem; height: 1.875rem; padding: 5px 9px; object-fit: contain; background: #070707; border-radius: 3px }
+.sports { flex: 1; min-width: 0; overflow: hidden; border-left: 1.5px solid var(--fire); touch-action: pan-y; cursor: grab; mask-image: linear-gradient(90deg,#000 89%,transparent); height:1.9rem; display:flex; align-items:center }
+.sports:active { cursor: grabbing }
+.ribbon, .group { display: flex; align-items: center; width: max-content; flex:none }
+.group { gap: var(--gap); padding-left:var(--gap); pointer-events:none; user-select:none }
+.group span { white-space:nowrap; display:flex; align-items:center; gap:var(--gap); font-size:.9rem; letter-spacing:-.02em }
+.group span::after { content:""; width:3px; height:3px; background:currentColor; opacity:.72; border-radius:50% }
+.social { display:flex; gap: 17px; font-size:1.30rem }
+.social a { position:relative }
+.social a::before { content:""; position:absolute; inset:-10px -8px }
+footer { margin-top: 50px; text-shadow:0 1px 5px #000b; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; column-gap: 5px; font-size: .7rem; text-align: center }
+
+dialog { background: rgba(22,22,24,.92); width: min(440px,calc(100% - 40px)); padding: 24px; color: white; overflow-wrap: anywhere }
+dialog::backdrop { background: rgba(0,0,0,.42) }
+dialog h2 { font-size: 1.6rem; padding-right: 30px }
+dialog button { float: right; cursor: pointer; border: 0; background: transparent; font: 1.6rem/1 Arial; color: white }
+dialog p:last-child { margin-bottom: 0 }
+@media (hover:hover) {
+  .social a:hover,footer a:hover { opacity: .7 }
+  .contact:hover { background-color: rgba(255,255,255,.28) }
+}
+@media (max-width: 1024px) {
+  main { width: calc(50% - 20px) }
+  h1 { font-size: 1.6rem }
+  footer { margin-top: 40px; font-size: .6rem }
+}
+@media (max-width: 767px) {
+  :root { --gap: 10px }
+  .gallery,.frame { background-size: cover }
+  main { width: 100%; padding-bottom: 20px }
+  .contact { padding: 5px 12px; line-height: 1.6 }
+
+}
+@media (max-width: 355px) {
+  article { padding-left: 14px }
+  header { padding-right: 14px }
+  h1 { font-size: 1.45rem }
+  .social {gap:14px}
+  .brand {width:5.8rem}
+}
+@media (max-width: 310px) {
+  body { padding-inline: 8px }
+  h1 { font-size: 1.28rem }
+  h2 { font-size: .87rem }
+  .social { font-size: 1rem }
+  .contact { padding-inline: 6px }
+}
+@media (max-height: 360px) {
+  main { padding-bottom: 0 }
+  footer { margin-top: 18px }
+  article { gap: 12px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frame,.frame.active { transition: none; transform: none }
+}
+
+dialog button { padding:0 4px 5px 10px }
+@media(max-width:767px) {
+  .gallery { background-position:55% 28% }
+  .frame { background-position: var(--focus); transform-origin: var(--focus) }
+}
+@media(max-height:500px) and (orientation:landscape) {
+  main { width:min(100%,360px); padding-bottom:0 }
+  footer { margin-top:16px }
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  article {background-color:#161618c9}
+}
