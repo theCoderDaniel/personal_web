@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100807">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Seite nicht gefunden · Daniel Koch</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/dk.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/dk.svg?v=signature">
+  <link rel="preload" href="/assets/Fellix-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+  <style>
+    @font-face {
+      font-family: Fellix;
+      src: url("/assets/Fellix-SemiBold.ttf") format("truetype");
+      font-weight: 400 600;
+      font-display: swap;
+    }
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      color: #fffaf5;
+      background: #0a0707;
+      text-align: center;
+      font: 1rem/1.5 Fellix, Arial, sans-serif;
+    }
+    main {
+      width: 100%;
+      padding: max(40px,env(safe-area-inset-top)) 20px max(40px,env(safe-area-inset-bottom));
+      isolation: isolate;
+    }
+    .mark { position: relative; margin-bottom: clamp(42px,8vh,80px) }
+    .mark::before {
+      content: "";
+      position: absolute;
+      inset: -280px -20px -255px;
+      z-index: -1;
+      background: radial-gradient(ellipse min(680px,110vw) 262px at 48% 49%,
+                  #ffb13e, #f38a10 22%, #923609 47%, #31110b 72%, transparent);
+    }
+    img { display: block; width: clamp(116px,22vw,174px); margin: auto }
+    h1 { font-size: clamp(6rem,16vw,10rem); letter-spacing: -.075em; margin: 0 .075em 0 0; line-height: 1 }
+    p { margin: 10px 0 32px; color: #fffaf5cf }
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: 1px solid #ffffff40;
+      background: linear-gradient(155deg,#ffffff22,#ffffff08);
+      color: inherit;
+      font-size: .9rem;
+      text-decoration: none;
+    }
+    a:hover { background-color: #ffffff10 }
+    a:focus-visible { outline: 2px solid #ff9a19; outline-offset: 4px }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark"><img src="/assets/signatur.svg?v=2" alt="Daniel Koch"></div>
+    <h1>404</h1>
+    <p>Diese Seite gibt es nicht.</p>
+    <a href="/">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3 2 8l5 5M2 8h12"/></svg>
+      Zurück zu Daniel Koch
+    </a>
+  </main>
+</body>
+</html>

@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#161618"/><path fill="none" stroke="#fff" stroke-width="6" d="M10 16h6a12 12 0 0 1 12 12v8a12 12 0 0 1-12 12h-6zM37 13v38m0-16 17-21M42 29l13 21"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Daniel Koch</title>
+  <defs>
+    <radialGradient id="amber" cx=".23" cy=".1" r="1.2">
+      <stop stop-color="#ffbf54"/>
+      <stop offset=".62" stop-color="#ff921a"/>
+      <stop offset="1" stop-color="#d9550b"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#amber)"/>
+  <!-- Für kleine Größen vereinfachte Signatur -->
+  <path fill="none" stroke="#100907" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"
+        d="M22 37Q24 20 26 15C28 7 47 17 38 28Q33 35 22 37Q32 24 37 10M39 29C64 29 50 53 22 52C-19 50 23 25 58 29"/>
+</svg>

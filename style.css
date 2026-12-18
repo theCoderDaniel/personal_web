@@ -188,3 +188,64 @@ dialog button { padding:0 4px 5px 10px }
 @keyframes write-ink { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
 @keyframes finish-ink { to { mask: none } }
 @keyframes reveal-site { to { opacity: 0; visibility: hidden } }
+
+/* Fotos ohne Profilkarte. Der Schalter erscheint bei Bewegung wieder. */
+.cinema-toggle {
+  position: fixed;
+  z-index: 2;
+  top: max(20px, env(safe-area-inset-top));
+  right: max(20px, env(safe-area-inset-right));
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(140deg, #ffffff17, transparent), #16161866;
+  border: 1px solid #ffffff42;
+  border-radius: 50%;
+  box-shadow: inset 0 1px #ffffff21, 0 3px 14px #0002;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  cursor: pointer;
+}
+.cinema-toggle svg { width: 22px; height: 22px }
+.cinema-toggle .close, .cinema .expand { display: none }
+.cinema .close { display: inline }
+.cinema .cinema-toggle.quiet:not(:focus-visible) { opacity: 0 }
+.cinema { touch-action: pan-y pinch-zoom; overflow: hidden }
+.cinema .frame {
+  background-size: cover;
+  background-position: var(--focus);
+  background-repeat: no-repeat;
+  transform-origin: var(--focus);
+}
+.cinema .gallery::after { opacity: 0 }
+.cinema main { visibility: hidden; opacity: 0; pointer-events: none }
+@media (max-height: 410px) {
+  body:not(.cinema) { padding-top: max(76px, calc(env(safe-area-inset-top) + 56px)) }
+  .cinema-toggle { top: max(10px, env(safe-area-inset-top)) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  main, .gallery::after { transition: opacity .32s ease, visibility .32s }
+  .cinema main { transition: opacity .32s ease, visibility 0s .32s }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinema-toggle { transition: none }
+}
+@media (hover: hover) and (pointer: fine) {
+  .cinema-toggle:hover { background-color: #16161899 }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  article::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(190px circle at var(--light-x,50%) var(--light-y,0%),
+                #fff8ec22, #fff8ec08 55%, transparent);
+    opacity: 0;
+    transition: opacity .32s ease;
+  }
+  article:hover::after { opacity: 1 }
+}
