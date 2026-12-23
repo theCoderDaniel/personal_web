@@ -29,6 +29,24 @@
   <link rel="stylesheet" href="style.css?v=still3">
   <script defer src="profil.js?v=8e6a8d5"></script>
   <script defer src="seite.js?v=still3"></script>
+  <style>
+    #stats {
+      margin:12px auto 0; width:100%; padding:16px; border-radius:20px;
+      background:#19191bf5; border:1px solid #ffffff30; font-size:.875rem;
+      box-shadow:0 6px 32px #0005;
+    }
+    #stats p {margin:0 0 12px}
+    .choices {display:flex; gap:8px; flex-wrap:wrap}
+    .choices button {
+      flex:1; float:none; border:1px solid #ffffff55; background:#ffffff0d;
+      border-radius:24px; color:white; cursor:pointer; padding:10px 12px;
+      font:inherit; min-height:44px;
+    }
+    .choices button:hover,.choices button:focus-visible {background:#ffffff24}
+    #stats a, #settings {color:inherit; text-decoration:underline}
+    #settings {border:0; background:none; cursor:pointer; font:inherit; padding:6px 0}
+    [hidden] {display:none!important}
+  </style>
 </head>
 <body>
   <div class="gallery" aria-hidden="true"></div>
@@ -55,7 +73,15 @@
       <span>© <span id="year">2026</span> <span data-name>Daniel Koch</span></span>
       <a href="#impressum">Impressum</a>
       <a href="#datenschutz">Datenschutz</a>
+      <button id="settings" hidden>Statistik</button>
     </footer>
+    <aside id="stats" hidden aria-label="Freiwillige Statistik">
+      <p>Darf ich mit Cloudflare Web Analytics sehen, woher Aufrufe kommen und wie schnell die Seite lädt? Dabei können Daten wie deine IP-Adresse in den USA verarbeitet werden. Die Wahl gilt für diese Sitzung und ist unter „Statistik“ änderbar. <a href="#datenschutz">Datenschutz</a></p>
+      <div class="choices">
+        <button id="deny">Ablehnen</button>
+        <button id="allow">Zustimmen</button>
+      </div>
+    </aside>
   </main>
   <dialog id="impressum" aria-labelledby="legal-title">
     <form method="dialog"><button aria-label="Schließen" autofocus>×</button></form>
@@ -68,14 +94,75 @@
     <form method="dialog"><button aria-label="Schließen" autofocus>×</button></form>
     <h2 id="privacy-title">Datenschutz</h2>
     <p>Verantwortlich für diese Seite<br><span data-name>Daniel Koch</span><br><span data-location>Regensburg, Deutschland</span><br><a data-email data-address></a></p>
+    <h3>Freiwillige Statistik</h3>
+    <p>Nur mit deiner Zustimmung lade ich Cloudflare Web Analytics von Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA. So sehe ich, welche Links zu meiner Seite führen und wie schnell sie lädt. Die Seite funktioniert auch ohne Zustimmung.</p>
+    <p>Cloudflare erhält technisch deine IP-Adresse und verarbeitet Seitenpfad, ggf. verweisende Seite, Land, Browser, Gerät und Ladezeiten. Der Pfad /tiktok.html kennzeichnet den Profillink. Cloudflare setzt dafür keine Analyse-Cookies ein und erstellt keine individuellen Besucherprofile. Statistiken sind für die letzten sechs Monate abrufbar.</p>
+    <p>Daten können in den USA verarbeitet werden. Informationen zu den Garantien für Drittlandübermittlungen, einschließlich EU-Standardvertragsklauseln, findest du im <a href="https://www.cloudflare.com/cloudflare-customer-dpa/" target="_blank" rel="noopener noreferrer">Datenschutzvertrag</a> und in den <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Datenschutzhinweisen von Cloudflare</a>.</p>
+    <p>Grundlage sind deine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG. Deine Wahl wird nur in diesem Tab bis zum Ende der Sitzung im Sitzungsspeicher gespeichert (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst sie unten über „Statistik“ jederzeit mit Wirkung für die Zukunft ändern. Ein Widerruf lässt die bisherige Verarbeitung unberührt.</p>
     <h3>Besuch der Seite</h3>
     <p>Meine Website läuft auf GitHub Pages. GitHub protokolliert und speichert deine IP-Adresse zum Schutz des Dienstes. Dabei können Daten in den USA verarbeitet werden. Weitere Informationen findest du in den <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Datenschutzhinweisen von GitHub</a>.</p>
-    <p>Fotos, Icons und Schrift kommen direkt von dieser Website. Ich nutze keine Analysewerkzeuge und setze keine eigenen Cookies. Die Socials sind einfache Links. Erst beim Öffnen besuchst du die jeweilige Plattform.</p>
+    <p>Fotos, Icons und Schrift kommen direkt von dieser Website. Ich setze keine eigenen Cookies. Die Socials sind einfache Links. Erst beim Öffnen besuchst du die jeweilige Plattform.</p>
     <h3>Kontakt per E-Mail</h3>
     <p>„Contact me“ öffnet dein E-Mail-Programm. Wenn du mir schreibst, nutze ich deine Adresse und Nachricht zur Bearbeitung deiner Anfrage. Ich bewahre die Nachrichten so lange auf, wie es dafür oder aufgrund gesetzlicher Aufbewahrungspflichten erforderlich ist.</p>
     <h3>Rechtsgrundlagen und deine Rechte</h3>
     <p>Mein berechtigtes Interesse liegt im sicheren Betrieb der Seite und der Beantwortung allgemeiner Anfragen (Art. 6 Abs. 1 lit. f DSGVO). Bei Anfragen zu einem Vertrag mit dir gilt Art. 6 Abs. 1 lit. b DSGVO.</p>
     <p>Du kannst dich für Auskunft, Berichtigung, Löschung, Einschränkung oder Datenübertragbarkeit an mich wenden. Bei Verarbeitung aufgrund berechtigter Interessen kannst du aus Gründen deiner besonderen Situation widersprechen. Du kannst dich auch bei einer Datenschutzaufsichtsbehörde beschweren.</p>
   </dialog>
+  <script>
+    (() => {
+      // Cloudflare ignores query strings. Keep the profile link reloadable.
+      if (new URLSearchParams(location.search).get("utm_source") === "tiktok") {
+        history.replaceState(null, "", "/tiktok.html" + location.hash);
+      }
+      const key = "dk.stats.v1";
+      const panel = document.getElementById("stats");
+      const settings = document.getElementById("settings");
+      const deny = document.getElementById("deny");
+      const allow = document.getElementById("allow");
+      const readChoice = () => {
+        try { return sessionStorage.getItem(key); } catch { return null; }
+      };
+      let choice = readChoice();
+      let loaded = false;
+      function start() {
+        if (loaded || choice !== "yes" || location.hostname !== "danielkoch.me") return;
+        loaded = true;
+        const script = document.createElement("script");
+        script.type = "module";
+        script.dataset.cfBeacon = JSON.stringify({token:"cacc1fdd47a64ce38b2aeb93b1a4fd6e"});
+        script.src = "https://static.cloudflareinsights.com/beacon.min.js";
+        document.head.append(script);
+      }
+      function display(open) {
+        panel.hidden = !open;
+        settings.hidden = open;
+        settings.textContent = choice === "yes" ? "Statistik widerrufen" : "Statistik";
+      }
+      function choose(value) {
+        choice = value;
+        try { sessionStorage.setItem(key, value); } catch { /* Only this page */ }
+        if (loaded && value === "no") {
+          // Unload the beacon and its event handlers.
+          location.reload();
+          return;
+        }
+        display(false);
+        settings.focus();
+        start();
+      }
+      settings.onclick = () => {
+        if (choice === "yes") return choose("no");
+        display(true);
+        deny.focus();
+      };
+      deny.onclick = () => choose("no");
+      allow.onclick = () => choose("yes");
+      window.addEventListener("pageshow", event => {
+        if (event.persisted && readChoice() !== choice) location.reload();
+      });
+      display(choice !== "yes" && choice !== "no");
+      start();
+    })();
+  </script>
 </body>
 </html>
